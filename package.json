@@ -2,7 +2,22 @@
   "name": "converzaa-api",
   "version": "1.0.0",
   "description": "Backend API for Converzaa – Node.js, Express, JavaScript, MongoDB, JWT authentication, AI integrations, and file processing services.",
+  "homepage": "https://github.com/Converzaa/converzaa-api#readme",
+  "bugs": {
+    "url": "https://github.com/Converzaa/converzaa-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Converzaa/converzaa-api.git"
+  },
+  "license": "ISC",
+  "author": "",
   "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
   "scripts": {
     "dev": "node src/server.js",
     "build": "echo 'No build step required for JavaScript'",
@@ -15,5 +30,6 @@
     "helmet": "^7.0.0",
     "mongoose": "^7.5.2",
     "morgan": "^1.10.0"
-  }
+  },
+  "devDependencies": {}
 }

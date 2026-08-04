@@ -26,7 +26,16 @@ const login = async (req, res) => {
   }
 };
 
+const me = async (req, res) => {
+  try {
+    res.status(200).json({ user: req.user });
+  } catch (error) {
+    handleError(res, error);
+  }
+};
+
 module.exports = {
   register,
   login,
+  me,
 };

@@ -1,0 +1,321 @@
+{
+  "info": {
+    "name": "Converzaa API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"user\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/auth/register",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/auth/login",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:4200/api/auth/me",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "auth", "me"]
+        }
+      }
+    },
+    {
+      "name": "PDF - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello Converzaa\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/pdf/create",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "pdf", "create"]
+        }
+      }
+    },
+    {
+      "name": "PDF - Compress",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"file\": {\n    \"buffer\": \"\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/pdf/compress",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "pdf", "compress"]
+        }
+      }
+    },
+    {
+      "name": "PDF - Extract",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pages\": \"1,2\",\n  \"file\": {\n    \"buffer\": \"\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/pdf/extract",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "pdf", "extract"]
+        }
+      }
+    },
+    {
+      "name": "PDF - Merge",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    { \"buffer\": \"\" },\n    { \"buffer\": \"\" }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/pdf/merge",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "pdf", "merge"]
+        }
+      }
+    },
+    {
+      "name": "PDF - Reorder",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order\": \"2,1\",\n  \"file\": {\n    \"buffer\": \"\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/pdf/reorder",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "pdf", "reorder"]
+        }
+      }
+    },
+    {
+      "name": "PDF - Split",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pages\": \"1,2\",\n  \"file\": {\n    \"buffer\": \"\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/pdf/split",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "pdf", "split"]
+        }
+      }
+    },
+    {
+      "name": "Image - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"png\",\n  \"text\": \"Converzaa Image\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/create",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "create"]
+        }
+      }
+    },
+    {
+      "name": "Image - Compress",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"png\",\n  \"file\": {\n    \"buffer\": \"\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/compress",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "compress"]
+        }
+      }
+    },
+    {
+      "name": "Image - PNG",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"png\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/png",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "png"]
+        }
+      }
+    },
+    {
+      "name": "Image - JPEG",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"jpeg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/jpeg",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "jpeg"]
+        }
+      }
+    },
+    {
+      "name": "Image - JPG",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"jpg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/jpg",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "jpg"]
+        }
+      }
+    },
+    {
+      "name": "Image - SVG",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"svg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/svg",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "svg"]
+        }
+      }
+    },
+    {
+      "name": "Image - WebP",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"webp\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/webp",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "webp"]
+        }
+      }
+    },
+    {
+      "name": "Image - HEIC",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"heic\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4200/api/image/heic",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "image", "heic"]
+        }
+      }
+    },
+    {
+      "name": "User - Get All",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:4200/api/user",
+          "host": ["http://localhost:4200"],
+          "path": ["api", "user"]
+        }
+      }
+    }
+  ]
+}

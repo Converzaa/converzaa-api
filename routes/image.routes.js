@@ -1,4 +1,13 @@
 const express = require('express');
+const imageController = require('../modules/image/controller');
+const compressController = require('../modules/image/compress/controller');
+const heicController = require('../modules/image/heic/controller');
+const jpegController = require('../modules/image/jpeg/controller');
+const jpgController = require('../modules/image/jpg/controller');
+const pngController = require('../modules/image/png/controller');
+const svgController = require('../modules/image/svg/controller');
+const webpController = require('../modules/image/webp/controller');
+const { singleUpload } = require('../middlewares/upload.middleware');
 
 const router = express.Router();
 
@@ -6,32 +15,13 @@ router.get('/', (_req, res) => {
   res.json({ message: 'Image route is available' });
 });
 
-router.post('/compress', (_req, res) => {
-  res.status(501).json({ message: 'Image compress endpoint not implemented yet' });
-});
-
-router.post('/heic', (_req, res) => {
-  res.status(501).json({ message: 'Image HEIC endpoint not implemented yet' });
-});
-
-router.post('/jpeg', (_req, res) => {
-  res.status(501).json({ message: 'Image JPEG endpoint not implemented yet' });
-});
-
-router.post('/jpg', (_req, res) => {
-  res.status(501).json({ message: 'Image JPG endpoint not implemented yet' });
-});
-
-router.post('/png', (_req, res) => {
-  res.status(501).json({ message: 'Image PNG endpoint not implemented yet' });
-});
-
-router.post('/svg', (_req, res) => {
-  res.status(501).json({ message: 'Image SVG endpoint not implemented yet' });
-});
-
-router.post('/webp', (_req, res) => {
-  res.status(501).json({ message: 'Image WEBP endpoint not implemented yet' });
-});
+router.post('/create', imageController.create);
+router.post('/compress', singleUpload, compressController.compress);
+router.post('/heic', singleUpload, heicController.convert);
+router.post('/jpeg', singleUpload, jpegController.convert);
+router.post('/jpg', singleUpload, jpgController.convert);
+router.post('/png', singleUpload, pngController.convert);
+router.post('/svg', singleUpload, svgController.convert);
+router.post('/webp', singleUpload, webpController.convert);
 
 module.exports = router;
